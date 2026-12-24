@@ -1,115 +1,57 @@
-# Kütüphane Yönetim Sistemi
+# Library Management System
 
-## Proje Hakkında
-Bu proje, bir kütüphanenin kitap ve üye yönetimini gerçekleştiren C dilinde yazılmış bir konsol uygulamasıdır. Sistem, kitapların ödünç verilmesi, iadesinin alınması, kullanıcı yönetimi ve çeşitli arama işlemlerini desteklemektedir.
+A console app written in C for managing a library's books, members and loans. The menus are in Turkish.
 
-## Özellikler
+[Türkçe README](README.tr.md)
 
-### Admin Özellikleri
-- **Yeni Kullanıcı Ekleme**: Sisteme yeni öğrenci veya personel kaydı oluşturma
-- **Kitap Ekleme**: Kütüphaneye yeni kitap ekleme
-- **Kitap Güncelleme**: Kitap bilgilerini (ad, yazar, tür, ödünç tarihi) düzenleme
-- **Kitap Silme**: Kütüphaneden kitap silme
-- **Geciken Kitapları Görüntüleme**: 15 günü aşan ödünçleri listeleme
-- **Kitap Listesi**: Tüm kitapların komplet listesini görüntüleme
-- **Kullanıcı Listesi**: Sistemdeki tüm kullanıcıları listeleme
+## Features
 
-### Kullanıcı Özellikleri
-- **Kitap Arama**: 
-  - Türe göre arama
-  - Yazara göre arama
-  - Kitap adına göre arama
-- **Kitap Ödünç Alma**: Maksimum 3 kitap ödünç alabilme (15 gün süreli)
-- **Kitap İade Etme**: Ödünç alınan kitapları kütüphaneye iade etme
-- **Kitaplarını Görüntüleme**: Ödünç aldığı kitapları ve kaç gündür tuttuğunu görme
-- **Kitap Listesi**: Kütüphanedeki tüm kitapları görüntüleme
+**Admins**
 
-## Teknik Özellikler
+- Add users as students or staff
+- Add, update and delete books
+- List all books and users
+- See overdue books and how many days late they are
 
-### Veri Yapıları
-- **Kullanıcılar**: Kullanıcı adı, şifre, rol (admin/öğrenci/personel)
-- **Kitaplar**: Kitap adı, yazar, tür, kimlik numarası
-- **Ödünçler**: Kitap ID, ödünç tarihi, ödünç süresi, kullanıcı adı
+**Members**
 
-### Veritabanı
-Sistem, verileri binary formatında `.dat` dosyalarında depolar:
-- `kullanicilar.dat` - Kullanıcı bilgileri
-- `kitaplar.dat` - Kitap bilgileri
-- `oduncler.dat` - Ödünç işlem bilgileri
+- Search for books by genre, author or title
+- Borrow up to 3 books at a time, for 15 days each
+- Return books
+- See their borrowed books and how long they have had them
 
-### Sınırlamalar
-- Maksimum 101 kullanıcı (1 admin + 100 diğer)
-- Maksimum 500 kitap
-- Maksimum 3 kitap per kullanıcı
-- Maksimum 15 gün ödünç süresi
+## How it works
 
-## Gereksinimler
+The program uses only the C standard library. Records are kept in arrays of structs and saved to three binary files, which are created when needed:
 
-- **C Derleyicisi**: GCC veya uyumlu bir C derleyicisi
-- **MinGW** (Windows için) veya **GCC** (Linux/Mac için)
-- **Kütüphaneler**: Standart C kütüphaneleri (stdio.h, stdlib.h, time.h, string.h, ctype.h)
+| File | Contents |
+| --- | --- |
+| `kullanicilar.dat` | Users |
+| `kitaplar.dat` | Books |
+| `oduncler.dat` | Loans |
 
-## Derleme ve Çalıştırma
+It holds up to 500 books and 101 users, including the admin.
 
-### Windows (GCC/MinGW ile)
+## Getting started
+
+You need GCC or another C compiler.
+
 ```bash
-gcc -o kutuphane_proje.exe kutuphane_proje.c
-kutuphane_proje.exe
+git clone https://github.com/pnarerva/library-management-system.git
+cd library-management-system
+gcc -o library kutuphane_proje.c
+./library
 ```
 
-### Linux/Mac (GCC ile)
-```bash
-gcc -o kutuphane_proje kutuphane_proje.c
-./kutuphane_proje
-```
+On Windows, run `library.exe` instead of `./library`.
 
-## Varsayılan Kimlik Bilgileri
+The first run creates two accounts and one sample book:
 
-### Admin Hesabı
-- **Kullanıcı Adı**: admin
-- **Şifre**: admin123
+| Role | Username | Password |
+| --- | --- | --- |
+| Admin | `admin` | `admin123` |
+| Student | `ogrenci1` | `ogrenci1` |
 
-### Test Öğrenci Hesabı
-- **Kullanıcı Adı**: ogrenci1
-- **Şifre**: ogrenci1
+Use English letters when you type, for example `ogrenci` instead of `öğrenci`. When you borrow a book, write its title and author in lowercase.
 
-## Varsayılan Kitap
-
-Sistem başlangıçta bir varsayılan kitap ile başlar:
-- **Kitap Adı**: nutuk
-- **Yazar**: mustafa kemal ataturk
-- **Tür**: soylev
-
-## Kullanım Talimatları
-
-1. **Programı Çalıştırma**: Derlenmiş dosyayı çalıştırın
-2. **Giriş Yapma**: Kullanıcı adı ve şifre ile sisteme giriş yapın
-3. **Menu Seçimi**: Rol (admin/kullanıcı) uyarınca menüdeki işlemlerden birini seçin
-4. **İşlem Yapma**: İlgili seçeneği ve gerekli bilgileri girin
-5. **Devam Etme**: İşlem bittikten sonra başka işlem yapmak isteyip istemediğini belirtiniz
-
-## Dosya Yapısı
-
-```
-C-Kutuphane_Yonetim_Sistemi/
-├── kutuphane_proje.c       # Ana program dosyası
-├── README.md               # Bu dosya
-├── kullanicilar.dat        # Kullanıcı veritabanı (otomatik oluşturulur)
-├── kitaplar.dat            # Kitap veritabanı (otomatik oluşturulur)
-└── oduncler.dat            # Ödünç işlem veritabanı (otomatik oluşturulur)
-```
-
-## Önemli Notlar
-
-- Sistem otomatik olarak veri dosyaları oluşturur (ilk çalıştırmada)
-- Her program başlatıldığında ödünç süreleri güncellenir
-- Türkçe karakter desteği bulunmaktadır
-- Veriler binary formatında depolandığı için doğrudan dosyaları açmak mümkün değildir
-
-## Geliştirici Bilgisi
-
-Pınar Erva Gündağ
-
-## Lisans
-
-Bu proje eğitim amaçlı geliştirilmiştir.
+> This is a learning project. Passwords are stored as plain text, so don't reuse a real one.
